@@ -1,0 +1,20 @@
+code,event
+SC.Y,Small Craft Advisory
+SW.Y,Small Craft Advisory for hazardous seas
+SI.Y,Small Craft Advisory for winds
+RB.Y,Small Craft Advisory for rough bar
+GL.W,Gale Warning
+GL.A,Gale Watch
+SR.W,Storm Warning
+SR.A,Storm Watch
+SE.W,Hazardous Seas Warning
+SE.A,Hazardous Seas Watch
+HF.W,Hurricane Force Wind Warning
+HF.A,Hurricane Force Wind Watch
+MF.Y,Dense Fog Advisory
+MS.Y,Dense Smoke Advisory
+BW.Y,Brisk Wind Advisory
+TR.W,Tropical Storm Warning
+TR.A,Tropical Storm Watch
+HU.W,Hurricane Warning
+HU.A,Hurricane Watch

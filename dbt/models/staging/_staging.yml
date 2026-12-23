@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_runs
+    description: One row per daily run.
+    columns:
+      - name: run_date
+        data_tests: [unique, not_null]
+      - name: as_of_utc
+        data_tests: [not_null]
+
+  - name: stg_buoy_readings
+    description: Buoy readings in knots, feet and Fahrenheit, one row per buoy and time. Impossible values are blanked.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [station_id, observed_at_utc]}
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stations'), field: station_id}
+      - name: observed_at_utc
+        data_tests:
+          - not_null
+          # A quiet buoy is news, not a reason to stop: the page shows its age.
+          - fresh_at_last_run:
+              arguments: {group_by: station_id, max_hours: 3}
+              config: {severity: warn}
+      - name: wind_kt
+        data_tests: [{in_range: {arguments: {low: 0, high: 120}}}]
+      - name: seas_ft
+        data_tests: [{in_range: {arguments: {low: 0, high: 60}}}]
+      - name: water_f
+        data_tests: [{in_range: {arguments: {low: 40, high: 90}}}]
+
+  - name: stg_tides
+    description: High and low tides, one row per station and time.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [station_id, tide_at_local]}
+    columns:
+      - name: height_ft
+        data_tests: [not_null, {in_range: {arguments: {low: -4, high: 10}}}]
+      - name: kind
+        data_tests: [{accepted_values: {arguments: {values: [high, low]}}}]
+
+  - name: stg_forecast_grid
+    description: Gridded marine forecast in knots, feet and seconds.
+    columns:
+      - name: island_id
+        data_tests: [not_null, {relationships: {arguments: {to: ref('islands'), field: island_id}}}]
+      - name: metric
+        data_tests: [{accepted_values: {arguments: {values: [wind_kt, gust_kt, seas_ft, period_s, hazard]}}}]
+      - name: issued_at_utc
+        data_tests:
+          - fresh_at_last_run:
+              arguments: {group_by: island_id, max_hours: 30}
+              config: {severity: warn}
+
+  - name: stg_forecast_zone
+    description: Written coastal waters forecast, one row per zone and period.
+    columns:
+      - name: issued_at_utc
+        data_tests:
+          - fresh_at_last_run:
+              arguments: {group_by: zone_id, max_hours: 30}
+              config: {severity: warn}
+
+  - name: stg_alerts
+    description: Marine advisories and warnings active at each run.
+
+  - name: stg_astro
+    description: Calculated sunrise, sunset and moon phase.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [run_date, island_id, local_date]}
+    columns:
+      - name: moon_days_from_peak
+        data_tests: [not_null, {in_range: {arguments: {low: 0, high: 7.6}}}]
+
+  - name: stg_feed_runs
+    description: Whether each feed loaded on each run.
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [ok]}
+              config: {severity: warn}

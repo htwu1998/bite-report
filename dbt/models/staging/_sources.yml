@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    description: One Parquet file per feed per day, written by the Python extract and kept in data/raw.
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('BITE_RAW', '../data/raw') }}/{name}/*.parquet', union_by_name = true)"
+    tables:
+      - name: runs
+        description: When each day's run happened.
+      - name: feed_runs
+        description: Whether each feed loaded, and how new its data was.
+      - name: observations
+        description: Buoy readings as published. Metric, UTC, blanks kept.
+      - name: tides
+        description: High and low tide predictions. Local time, feet above MLLW.
+      - name: forecast_grid
+        description: Weather Service gridded marine forecast, converted to knots, feet and seconds.
+      - name: forecast_zone
+        description: Weather Service written coastal waters forecast, one row per period.
+      - name: alerts
+        description: Marine advisories and warnings active at run time.
+      - name: astro
+        description: Calculated sunrise, sunset and moon phase.

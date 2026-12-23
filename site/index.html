@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bite Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daily fishing conditions for nine Southern California islands, with a seven-day outlook. Built from free NOAA data.">
+<meta name="theme-color" content="#eed9a2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="page">
+  <section id="chartbox" aria-label="Chart of the islands, colored by score">
+    <svg id="chart" aria-hidden="true"></svg>
+    <div id="pins"></div>
+    <header>
+      <h1>Bite Report</h1>
+      <p id="when">Loading today's report…</p>
+    </header>
+    <p id="legend"></p>
+  </section>
+
+  <div id="side">
+    <nav id="days" aria-label="Choose a day"></nav>
+    <p id="stale" class="notice" hidden></p>
+    <section id="pick" aria-live="polite"></section>
+
+    <section id="week">
+      <h2>Next seven days</h2>
+      <p id="weektext"></p>
+      <div id="grid"></div>
+      <p class="small" id="gridkey"></p>
+    </section>
+
+    <section id="how">
+      <h2>How the score works</h2>
+      <p>Six readings each earn 0 to 100 points, then count by these shares. It's a rule of thumb and <strong>hasn't been tested against real catches</strong>.</p>
+      <div id="weights"></div>
+      <h3>Staying in</h3>
+      <p id="limits"></p>
+      <p>The report doesn't know your boat, the run across, fishing closures, or local wind around points and canyons.</p>
+    </section>
+
+    <section id="data">
+      <h2>Where it comes from</h2>
+      <p id="feedtext"></p>
+      <details id="feeds"><summary>Check each source</summary><div id="feedlist"></div></details>
+      <p>Buoys, tides and forecasts are free public data from <a href="https://www.ndbc.noaa.gov/">NOAA's National Data Buoy Center</a>, <a href="https://tidesandcurrents.noaa.gov/">NOAA Tides and Currents</a> and the <a href="https://www.weather.gov/marine/">National Weather Service</a>. Sunrise and moon are calculated. The coastline is from Natural Earth and the U.S. Census. NOAA doesn't endorse this page.</p>
+      <p><a href="https://github.com/htwu1998/bite-report">Code on GitHub</a> · <a href="latest.json">Today's data as JSON</a> · <a href="https://htwu1998.github.io/big-bight/">Big Bight, the fishing game</a></p>
+    </section>
+  </div>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetname"><div id="sheetin"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

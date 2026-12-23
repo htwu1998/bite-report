@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bite Report latest.json, version 1",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "report_date", "timezone", "notice", "units", "scoring", "best_today", "outlook_summary", "islands", "buoys", "feeds"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "generated_at": {"$ref": "#/$defs/time"},
+    "report_date": {"$ref": "#/$defs/date"},
+    "timezone": {"const": "America/Los_Angeles"},
+    "notice": {"type": "string"},
+    "units": {"type": "object"},
+    "scoring": {"type": "object", "required": ["weights", "good_score", "bands", "safety_limits"]},
+    "best_today": {
+      "type": "object",
+      "required": ["island_id", "score", "text"],
+      "properties": {"island_id": {"type": ["string", "null"]}, "score": {"$ref": "#/$defs/score"}, "text": {"type": "string"}}
+    },
+    "outlook_summary": {"type": "object", "required": ["text", "days_scored", "best", "good_days"]},
+    "islands": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/island"}},
+    "buoys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "latitude", "longitude", "seas_ft", "period_s", "seas_observed_at", "seas_is_fresh", "water_f", "observed_at"]
+      }
+    },
+    "feeds": {
+      "type": "array",
+      "items": {"type": "object", "required": ["feed", "key", "status"], "properties": {"status": {"enum": ["ok", "failed"]}}}
+    }
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "time": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"},
+    "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "number": {"type": ["number", "null"]},
+    "safety": {"enum": ["stay_in", "no_flags", "unknown"]},
+    "island": {
+      "type": "object",
+      "required": ["id", "name", "short_name", "latitude", "longitude", "note", "marine_zone", "official_forecast_url", "today", "outlook"],
+      "properties": {
+        "id": {"enum": ["catalina", "clemente", "nicolas", "sbi", "anacapa", "santacruz", "santarosa", "sanmiguel", "coronados"]},
+        "today": {
+          "type": "object",
+          "required": ["score", "band", "safety", "stay_in_reasons", "unknown_reasons", "parts", "wind", "seas", "water", "tide", "sunrise", "sunset", "moon", "advisories", "advisories_loaded"],
+          "properties": {
+            "score": {"$ref": "#/$defs/score"},
+            "safety": {"$ref": "#/$defs/safety"},
+            "parts": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {"type": "object", "required": ["part", "label", "reading", "unit", "points", "weight", "adds"]}
+            },
+            "sunrise": {"$ref": "#/$defs/time"},
+            "sunset": {"$ref": "#/$defs/time"}
+          }
+        },
+        "outlook": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["date", "days_ahead", "score", "band", "safety", "stay_in_reasons", "is_good_day", "confidence", "parts_missing", "wind_kt", "gust_kt", "seas_ft", "period_s", "water_f", "tide_swing_ft", "moon_phase"],
+            "properties": {
+              "date": {"$ref": "#/$defs/date"},
+              "days_ahead": {"type": "integer", "minimum": 1, "maximum": 7},
+              "score": {"$ref": "#/$defs/score"},
+              "safety": {"$ref": "#/$defs/safety"},
+              "confidence": {"enum": ["firm", "rough", null]},
+              "wind_kt": {"$ref": "#/$defs/number"},
+              "seas_ft": {"$ref": "#/$defs/number"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

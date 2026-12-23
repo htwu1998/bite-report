@@ -1,0 +1,10 @@
+island_id,name,short_name,latitude,longitude,forecast_latitude,forecast_longitude,zone_id,note
+catalina,Santa Catalina Island,Catalina,33.390,-118.420,33.39,-118.55,PZZ655,
+clemente,San Clemente Island,San Clemente,32.900,-118.490,32.80,-118.35,PZZ745,Navy closures change often. Check before you run out.
+nicolas,San Nicolas Island,San Nicolas,33.250,-119.500,33.18,-119.45,PZZ676,Navy closures change often. Check before you run out.
+sbi,Santa Barbara Island,Santa Barbara Is.,33.475,-119.035,33.43,-119.03,PZZ676,
+anacapa,Anacapa Island,Anacapa,34.005,-119.395,33.97,-119.40,PZZ655,
+santacruz,Santa Cruz Island,Santa Cruz,34.020,-119.760,34.09,-119.75,PZZ650,
+santarosa,Santa Rosa Island,Santa Rosa,33.960,-120.100,34.06,-120.10,PZZ673,
+sanmiguel,San Miguel Island,San Miguel,34.040,-120.380,34.09,-120.38,PZZ673,
+coronados,Coronado Islands,Coronado Is.,32.415,-117.250,32.60,-117.27,PZZ740,Mexican waters. The forecast is for the nearest US waters. Check Mexico's entry and license rules.

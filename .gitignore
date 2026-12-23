@@ -1,0 +1,10 @@
+build/
+dbt/target/
+dbt/logs/
+logs/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+site/latest.json
+site/history.json

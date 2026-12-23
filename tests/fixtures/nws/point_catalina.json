@@ -1,0 +1,12 @@
+{
+ "id": "https://api.weather.gov/points/33.39,-118.55",
+ "properties": {
+  "cwa": "LOX",
+  "type": "marine",
+  "gridId": "LOX",
+  "gridX": 139,
+  "gridY": 18,
+  "forecastGridData": "https://api.weather.gov/gridpoints/LOX/139,18",
+  "forecastZone": "https://api.weather.gov/zones/forecast/PZZ655"
+ }
+}

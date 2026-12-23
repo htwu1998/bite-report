@@ -1,0 +1,68 @@
+name: Daily report
+
+on:
+  schedule:
+    # Before dawn all year. The off-the-hour minute avoids GitHub's busiest times.
+    - cron: "7 4 * * *"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "bite_report/**", "dbt/**", "config/**", "requirements.txt", ".github/workflows/daily.yml"]
+
+permissions:
+  contents: write   # to keep each day's readings in data/raw
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Pull today's readings
+        run: python -m bite_report extract
+
+      # dbt runs its tests here. A failed test stops the run, so the page keeps
+      # yesterday's report, which says how old it is.
+      - name: Build and test the models
+        run: python -m bite_report build
+
+      - name: Write latest.json and history.json
+        run: python -m bite_report publish
+
+      - name: Keep the history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "Nothing new to keep."
+          else
+            git commit -m "data: $(TZ=America/Los_Angeles date +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

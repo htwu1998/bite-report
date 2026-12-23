@@ -1,0 +1,89 @@
+# Every number behind the score lives here. Change it, rerun, and all of the
+# history is rescored with the new numbers, so days stay comparable.
+#
+# This is a rule of thumb. It has not been tested against real catches.
+
+# How much each part counts. They add up to 100.
+weights:
+  wind: 35
+  swell_height: 20
+  swell_period: 10
+  tide: 15
+  water: 10
+  moon: 10
+
+# How a reading turns into 0-100 points. Pairs of [reading, points],
+# joined by straight lines and flat past both ends.
+curves:
+  wind:          # strongest steady wind in the fishing day, knots
+    - [5, 100]
+    - [10, 82]
+    - [15, 45]
+    - [20, 12]
+    - [25, 0]
+  swell_height:  # combined seas, feet
+    - [2, 100]
+    - [4, 78]
+    - [6, 45]
+    - [8, 12]
+    - [10, 0]
+  swell_period:  # seconds between waves; long and lazy beats short and steep
+    - [6, 0]
+    - [9, 45]
+    - [12, 85]
+    - [15, 100]
+  tide:          # biggest rise or fall that overlaps daylight, feet
+    - [1, 20]
+    - [3, 65]
+    - [5, 100]
+    - [6.5, 100]
+    - [9, 70]    # very big swings rip, and it gets hard to hold bottom
+  water:         # degrees Fahrenheit
+    - [54, 15]
+    - [60, 50]
+    - [64, 78]
+    - [67, 100]
+    - [73, 100]
+    - [78, 80]
+  moon:          # days from the nearest new or full moon
+    - [0, 100]
+    - [3.5, 65]
+    - [7.4, 35]
+
+# A day counts as "good" at this score, as long as it isn't a stay-in day.
+good_score: 70
+
+# Words for the score.
+bands:
+  - {min: 85, label: "Excellent"}
+  - {min: 70, label: "Good"}
+  - {min: 50, label: "Fair"}
+  - {min: 0, label: "Poor"}
+
+# Safety is separate from the score. Any one of these says "stay in" for a
+# small boat, whatever the score is. The worse of buoy and forecast is used.
+safety:
+  wind_kt: 21          # where the Weather Service starts small craft advisories
+  gust_kt: 25
+  seas_ft: 8
+  steep_seas_ft: 5     # together with steep_period_s: short, steep chop
+  steep_period_s: 7
+  # Any active marine alert means "stay in", except these.
+  ignore_alerts:
+    - "Beach Hazards Statement"
+    - "Coastal Flood Statement"
+    - "Rip Current Statement"
+
+# How old a reading can be and still count toward the score.
+# Older readings are still shown, with their age.
+max_age_hours:
+  swell: 3
+  wind: 3
+  water: 72      # water temperature moves slowly
+  forecast: 30
+
+# The fishing day: from this many hours before sunrise until sunset.
+hours_before_sunrise: 1
+
+# A forecast has to cover at least this share of the fishing day to be used.
+min_forecast_coverage: 0.33

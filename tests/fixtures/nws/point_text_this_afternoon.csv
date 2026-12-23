@@ -1,0 +1,9 @@
+island_id,issued_at_utc,wind_kt,seas_ft,period_s,words
+clemente,2026-12-23 20:17:00,5,3,11,Variable winds 5 kt or less. NNE 3 ft at 11 seconds.
+nicolas,2026-12-23 21:01:00,5,6,12,Variable winds 5 kt or less. WNW 6 ft at 12 seconds.
+sbi,2026-12-23 21:01:00,5,4,10,Variable winds 5 kt or less. WNW 4 ft at 10 seconds.
+anacapa,2026-12-23 21:01:00,5,2,10,Variable winds 5 kt or less. W 2 ft at 10 seconds.
+santacruz,2026-12-23 21:01:00,5,3,11,Variable winds 5 kt or less. WNW 3 ft at 11 seconds.
+santarosa,2026-12-23 21:01:00,5,5,12,Variable winds 5 kt or less. WNW 5 ft at 12 seconds.
+sanmiguel,2026-12-23 21:01:00,5,6,12,Variable winds 5 kt or less. NW 6 ft at 12 seconds.
+coronados,2026-12-23 20:17:00,10,4,11,NW wind 5 to 10 kt. W 4 ft at 11 seconds.

@@ -1,0 +1,158 @@
+FZUS56 KLOX 232204
+CWFLOX
+
+Coastal Waters Forecast for California
+National Weather Service Los Angeles/Oxnard CA
+204 PM PST Wed Dec 23 2026
+
+Point Piedras Blancas to San Mateo Point CA out 60 NM including
+the Channel Islands National Marine Sanctuary.
+
+PZZ673-241030-
+Waters from Pt. Sal to Santa Cruz Island CA and westward 60 nm
+including San Miguel and Santa Rosa Islands-
+204 PM PST Wed Dec 23 2026
+
+.TONIGHT...N wind 5 to 10 kt. Seas 5 to 7 ft. Wave Detail: NW 6 ft
+at 11 seconds.
+.THU...Light winds, becoming SW 5 to 10 kt in the afternoon. Seas
+4 to 5 ft, building to 5 to 7 ft. Wave Detail: NW 6 ft at 14
+seconds.
+.THU NIGHT...SW wind 10 to 20 kt. Seas 6 to 8 ft, building to 7 to
+10 ft. Wave Detail: SW 2 ft at 6 seconds and NW 9 ft at 16
+seconds.
+.FRI...W wind 10 to 20 kt. Seas 8 to 11 ft. Wave Detail: W 3 ft at
+4 seconds and W 10 ft at 15 seconds. A chance of rain.
+.FRI NIGHT...W wind 5 to 10 kt, becoming SW 10 to 15 kt after
+midnight. Seas 8 to 10 ft. Wave Detail: W 10 ft at 16 seconds.
+.SAT...S wind 10 to 20 kt, becoming SW 15 to 25 kt in the
+afternoon. Seas 8 to 10 ft. Wave Detail: W 3 ft at 7 seconds and W
+9 ft at 15 seconds. A slight chance of rain in the morning, then a
+chance of rain in the afternoon.
+.SAT NIGHT...W wind 15 to 20 kt, becoming NW after midnight. Seas
+8 to 11 ft. Wave Detail: W 2 ft at 6 seconds and W 11 ft at 16
+seconds. A chance of rain in the evening.
+.SUN...N wind 10 to 15 kt, becoming 5 to 10 kt in the afternoon.
+Seas 11 to 15 ft, building to 13 to 16 ft. Wave Detail: NW 15 ft
+at 16 seconds.
+.SUN NIGHT...NW wind 5 to 10 kt, becoming SW after midnight. Seas
+12 to 15 ft. Wave Detail: NW 15 ft at 16 seconds.
+.MON...S wind 10 to 20 kt, becoming SW 20 to 25 kt in the
+afternoon. Seas 10 to 12 ft, subsiding to 8 to 10 ft. Wave Detail:
+SW 2 ft at 6 seconds and NW 11 ft at 15 seconds. A slight chance
+of rain in the morning, then rain likely in the afternoon.
+.MON NIGHT...W wind 10 to 20 kt. Seas 8 to 10 ft, building to 10
+to 12 ft. Wave Detail: NW 2 ft at 4 seconds and W 12 ft at 14
+seconds. Rain likely in the evening, then a chance of rain after
+midnight.
+
+$$
+
+PZZ676-241030-
+Outer waters from Santa Cruz Island to San Clemente Island to 60
+NM offshore including San Nicolas and Santa Barbara Islands-
+204 PM PST Wed Dec 23 2026
+
+.TONIGHT...NW wind 5 to 10 kt. Seas 4 to 6 ft. Wave Detail: NW 5
+ft at 11 seconds.
+.THU...Light winds. Seas 3 to 5 ft. Wave Detail: NW 4 ft at 11
+seconds.
+.THU NIGHT...W wind 5 to 10 kt. Seas 5 to 7 ft. Wave Detail: W 2
+ft at 5 seconds and NW 6 ft at 14 seconds.
+.FRI...W wind 10 to 15 kt. Seas 6 to 8 ft. Wave Detail: W 2 ft at
+5 seconds and W 8 ft at 15 seconds. A slight chance of rain in the
+afternoon.
+.FRI NIGHT...W wind 10 to 15 kt, becoming NW 5 to 10 kt after
+midnight. Seas 6 to 9 ft. Wave Detail: NW 2 ft at 5 seconds and W
+9 ft at 15 seconds.
+.SAT...NW wind 5 to 10 kt, becoming W 10 to 15 kt in the
+afternoon. Seas 6 to 8 ft. Wave Detail: NW 2 ft at 6 seconds and W
+8 ft at 16 seconds.
+.SAT NIGHT...NW wind 10 to 15 kt. Seas 6 to 8 ft. Wave Detail: NW
+2 ft at 6 seconds and W 8 ft at 15 seconds.
+.SUN...NW wind 10 to 15 kt, becoming 5 to 10 kt in the afternoon.
+Seas 8 to 11 ft. Wave Detail: NW 2 ft at 6 seconds and W 11 ft at
+16 seconds.
+.SUN NIGHT...N wind 5 to 10 kt. Seas 9 to 13 ft. Wave Detail: W 12
+ft at 16 seconds.
+.MON...SE wind 10 to 15 kt, becoming SW 10 to 20 kt in the
+afternoon. Seas 8 to 11 ft. Wave Detail: W 2 ft at 6 seconds and
+NW 11 ft at 15 seconds. A chance of rain in the afternoon.
+.MON NIGHT...W wind 15 to 20 kt. Seas 6 to 9 ft. Wave Detail: W 2
+ft at 5 seconds and W 8 ft at 14 seconds. Rain likely in the
+evening, then a chance of rain after midnight.
+
+$$
+
+PZZ650-241030-
+East Santa Barbara Channel from Pt. Conception to Pt. Mugu CA
+including Santa Cruz Island-
+204 PM PST Wed Dec 23 2026
+
+.TONIGHT...Eastern Portion, N wind 5 to 10 kt becoming NE after
+midnight. Western Portion, Light winds. Seas 2 to 3 ft. Wave
+Detail: W 2 ft at 11 seconds.
+.THU...E wind 5 to 10 kt in the morning, becoming light. Seas 2
+ft. Wave Detail: W 2 ft at 11 seconds.
+.THU NIGHT...Light winds, becoming NW 5 to 10 kt after midnight.
+Seas 2 to 3 ft. Wave Detail: W 3 ft at 11 seconds.
+.FRI...NW wind 5 to 10 kt, becoming W 10 to 15 kt in the
+afternoon. Seas 3 to 5 ft. Wave Detail: W 2 ft at 5 seconds and W
+4 ft at 14 seconds. A chance of rain.
+.FRI NIGHT...NW wind 10 to 15 kt, becoming NE 5 to 10 kt after
+midnight. Seas 4 to 6 ft. Wave Detail: NW 2 ft at 5 seconds and W
+5 ft at 13 seconds.
+.SAT...E wind 5 to 10 kt, becoming W 10 to 15 kt in the afternoon.
+Seas 3 to 5 ft. Wave Detail: W 5 ft at 13 seconds. A slight chance
+of rain in the afternoon.
+.SAT NIGHT...W wind 10 to 15 kt, becoming NW 5 to 10 kt after
+midnight. Seas 3 to 5 ft. Wave Detail: W 4 ft at 14 seconds. A
+slight chance of rain in the evening.
+.SUN...N wind 5 to 10 kt in the morning, becoming light. Seas 4 to
+6 ft. Wave Detail: W 6 ft at 14 seconds.
+.SUN NIGHT...Eastern Portion, NE wind 15 to 25 kt. Western
+Portion, Light winds. Seas 5 to 7 ft. Wave Detail: W 6 ft at 15
+seconds.
+.MON...E wind 10 to 15 kt, becoming S in the afternoon. Seas 4 to
+6 ft. Wave Detail: W 6 ft at 15 seconds. A chance of rain in the
+afternoon.
+.MON NIGHT...SW wind 10 to 15 kt, becoming NW 5 to 10 kt after
+midnight. Seas 4 to 6 ft. Wave Detail: W 5 ft at 14 seconds. Rain
+likely in the evening, then a chance of rain after midnight.
+
+$$
+
+PZZ655-241030-
+Inner waters from Point Mugu to San Mateo Pt. CA including Santa
+Catalina and Anacapa Islands-
+204 PM PST Wed Dec 23 2026
+
+.TONIGHT...N wind 5 to 10 kt. Seas 2 to 3 ft. Wave Detail: W 2 ft
+at 11 seconds.
+.THU...NE wind 5 to 10 kt in the morning, becoming light. Seas 2
+ft. Wave Detail: W 2 ft at 11 seconds.
+.THU NIGHT...Light winds, becoming NW 5 to 10 kt after midnight.
+Seas 2 ft. Wave Detail: W 2 ft at 10 seconds.
+.FRI...NW wind 10 to 15 kt. Seas 2 to 4 ft. Wave Detail: NW 2 ft
+at 5 seconds and W 2 ft at 11 seconds.
+.FRI NIGHT...NW wind 10 to 15 kt, becoming N 5 to 10 kt after
+midnight. Seas 2 to 4 ft. Wave Detail: NW 2 ft at 5 seconds and W
+3 ft at 13 seconds.
+.SAT...N wind 5 to 10 kt, becoming NW 10 to 15 kt in the
+afternoon. Seas 2 to 4 ft. Wave Detail: W 4 ft at 13 seconds.
+.SAT NIGHT...NW wind 10 to 20 kt. Seas 3 to 4 ft. Wave Detail: NW
+2 ft at 6 seconds and W 3 ft at 13 seconds.
+.SUN...N wind 5 to 10 kt. Seas 3 to 5 ft. Wave Detail: W 4 ft at
+13 seconds.
+.SUN NIGHT...NW wind 5 to 10 kt, becoming NE 10 to 20 kt after
+midnight. Seas 4 to 6 ft. Wave Detail: NE 2 ft at 5 seconds and W
+5 ft at 14 seconds.
+.MON...Malibu to Santa Monica, E wind 15 to 25 kt. Otherwise, E
+wind 5 to 10 kt. Seas 4 to 6 ft. Wave Detail: W 4 ft at 16
+seconds. A slight chance of rain in the afternoon.
+.MON NIGHT...SW wind 10 to 15 kt, becoming W 10 to 20 kt after
+midnight. Seas 3 to 5 ft. Wave Detail: W 2 ft at 5 seconds and W 4
+ft at 15 seconds. Rain likely.
+
+$$
+

@@ -1,0 +1,7 @@
+bite_report:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('BITE_DB', '../build/bite_report.duckdb') }}"
+      threads: 2

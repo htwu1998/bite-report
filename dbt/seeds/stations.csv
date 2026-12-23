@@ -1,0 +1,21 @@
+station_id,kind,name,latitude,longitude
+46025,buoy,Santa Monica Basin,33.765,-119.077
+46053,buoy,East Santa Barbara Channel,34.246,-119.842
+46054,buoy,West Santa Barbara Channel,34.274,-120.468
+46069,buoy,South Santa Rosa,33.657,-120.227
+46047,buoy,Tanner Bank,32.418,-119.535
+46086,buoy,San Clemente Basin,32.504,-118.029
+46219,buoy,San Nicolas Island,33.226,-119.891
+46222,buoy,San Pedro,33.614,-118.314
+46253,buoy,San Pedro South,33.576,-118.182
+46251,buoy,Santa Cruz Basin,33.769,-119.565
+46232,buoy,Point Loma South,32.517,-117.425
+46258,buoy,Mission Bay West,32.749,-117.502
+9410079,tide,Avalon,33.345,-118.325
+9410032,tide,Wilson Cove,33.005,-118.557
+9410068,tide,San Nicolas Island,33.267,-119.497
+TWC0463,tide,Santa Barbara Island,33.483,-119.033
+9410971,tide,Prisoners Harbor,34.020,-119.683
+9410962,tide,Bechers Bay,34.008,-120.047
+9410988,tide,Cuyler Harbor,34.057,-120.355
+9410120,tide,Imperial Beach,32.578,-117.135

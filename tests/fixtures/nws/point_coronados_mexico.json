@@ -1,0 +1,12 @@
+{
+ "id": "https://api.weather.gov/points/32.41,-117.25",
+ "properties": {
+  "cwa": "NH1",
+  "type": "marine",
+  "gridId": null,
+  "gridX": null,
+  "gridY": null,
+  "forecastGridData": null,
+  "forecastZone": "https://api.weather.gov/zones/forecast/PMZ009"
+ }
+}

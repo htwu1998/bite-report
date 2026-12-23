@@ -1,0 +1,30 @@
+name: bite_report
+version: "1.0.0"
+profile: bite_report
+config-version: 2
+
+model-paths: [models]
+seed-paths: [seeds]
+macro-paths: [macros]
+test-paths: [tests]
+target-path: target
+clean-targets: [target]
+
+# The scoring numbers come in as the "scoring" variable, read from
+# ../config/scoring.yml by `python -m bite_report build`.
+
+models:
+  bite_report:
+    staging: {+materialized: view, +schema: staging}
+    intermediate: {+materialized: table, +schema: intermediate}
+    marts: {+materialized: table, +schema: marts}
+
+seeds:
+  bite_report:
+    +schema: seeds
+    islands:
+      +column_types: {note: varchar}
+    stations:
+      +column_types: {station_id: varchar}
+    island_stations:
+      +column_types: {station_id: varchar}

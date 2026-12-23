@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fct_island_day
+    description: The final table. One row per island per day, with the score, the safety call and every reading behind them.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [island_id, report_date]}
+    columns:
+      - name: report_date
+        data_tests: [not_null]
+      - name: island_id
+        data_tests: [not_null, {relationships: {arguments: {to: ref('islands'), field: island_id}}}]
+      - name: score
+        description: 0 to 100. Blank when there is no wind or wave reading to score.
+        data_tests:
+          - in_range: {arguments: {low: 0, high: 100}}
+          - not_null: {config: {severity: warn}}
+      - name: safety
+        description: stay_in, no_flags or unknown. Separate from the score.
+        data_tests: [not_null, {accepted_values: {arguments: {values: [stay_in, no_flags, unknown]}}}]
+      - name: forecast_wind_kt
+        data_tests: [{in_range: {arguments: {low: 0, high: 120}}}]
+      - name: score_seas_ft
+        data_tests: [{in_range: {arguments: {low: 0, high: 60}}}]
+      - name: score_water_f
+        data_tests: [{in_range: {arguments: {low: 40, high: 90}}}]
+      - name: tide_swing_ft
+        data_tests: [{in_range: {arguments: {low: 0, high: 13}}}]
+      - name: sunrise_utc
+        data_tests: [not_null]
+
+  - name: fct_island_outlook
+    description: The next seven days for each island, scored from the forecast with the same rules.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [report_date, island_id, target_date]}
+    columns:
+      - name: score
+        data_tests: [{in_range: {arguments: {low: 0, high: 100}}}]
+      - name: lead_days
+        data_tests: [not_null, {in_range: {arguments: {low: 1, high: 7}}}]
+      - name: safety
+        data_tests: [not_null, {accepted_values: {arguments: {values: [stay_in, no_flags, unknown]}}}]
+
+  - name: fct_score_parts
+    description: The working behind every score, one row per part.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [report_date, island_id, target_date, part]}
+    columns:
+      - name: points
+        data_tests: [{in_range: {arguments: {low: 0, high: 100}}}]
+
+  - name: fct_outlook_check
+    description: Past outlook scores next to the score each day got when it came.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [target_date, island_id, lead_days]}
+
+  - name: fct_station_day
+    description: Daily buoy summary for the history charts.
+    data_tests:
+      - unique_grain:
+          arguments: {columns: [station_id, local_date]}
