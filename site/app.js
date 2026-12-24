@@ -20,6 +20,11 @@ const SPOT_WIDE = {sanmiguel: [0, -46], santarosa: [-6, 48], santacruz: [8, -50]
 
 const bandClass = s => s === null ? "s-none" : "s-" + D.scoring.bands.find(b => s >= b.min).label.toLowerCase();
 const onDay = i => day === 0 ? i.today : i.outlook[day - 1];
+// The report's own day is only called "today" while it really is today in California.
+const pacific = o => new Intl.DateTimeFormat("en-CA", {timeZone: TZ, ...o}).format(new Date());
+const isToday = () => pacific({}) === D.report_date;
+const dayZero = () => isToday() ? "Today" : wd(D.report_date);
+const itsDay = s => isToday() ? s : s.replace(/today's/g, "that day's").replace(/ today/g, " that day");
 const dateOf = n => { const d = asDay(D.report_date); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const ago = h => h < 1 ? `${Math.max(1, Math.round(h * 60))} min ago` : h < 48 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"} ago` : `${Math.round(h / 24)} days ago`;
 const nb = s => String(s).replace(/(\d) (kt|ft|s|hours?|min|nautical)\b/g, "$1\u00a0$2");
@@ -90,7 +95,7 @@ function drawDays() {
   $("days").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(n => {
     const iso = dateOf(n), top = n || !D.best_today.island_id ? bestOn(n) : {o: {score: D.best_today.score}};
     const st = top ? "" : statusOn(n), label = top ? top.o.score : {stay: "Stay in", unknown: "?", none: "–"}[st], cls = top ? bandClass(top.o.score) : st === "stay" ? "s-stop" : "s-none";
-    return `<button type="button" aria-pressed="${n === day}" data-n="${n}" aria-label="${n ? longDay(iso) : "Today"}: ${top ? `best score ${top.o.score}` : {stay: "stay in", unknown: "can't tell yet", none: "no forecast yet"}[st]}"><span>${n ? wd(iso) : "Today"}</span><em>${+iso.slice(8)}</em><b class="${cls}">${label}</b></button>`;
+    return `<button type="button" aria-pressed="${n === day}" data-n="${n}" aria-label="${n || !isToday() ? longDay(iso) : "Today"}: ${top ? `best score ${top.o.score}` : {stay: "stay in", unknown: "can't tell yet", none: "no forecast yet"}[st]}"><span>${n ? wd(iso) : dayZero()}</span><em>${+iso.slice(8)}</em><b class="${cls}">${label}</b></button>`;
   }).join("");
   for (const b of $("days").children) b.onclick = () => { day = +b.dataset.n; $("buoykey").hidden = day > 0; drawDays(); drawPick(); drawChart(); };
 }
@@ -111,17 +116,17 @@ function numbers(o) {   // one day ahead, in words
 }
 
 function drawPick() {
-  const when = day ? wd(dateOf(day)) : "today", el = $("pick");
+  const when = day || !isToday() ? "on " + wd(dateOf(day)) : "today", el = $("pick");
   const id = day ? bestOn(day)?.i.id : D.best_today.island_id;
   if (!id) {
-    const text = day ? {stay: "Stay in. Every island with a forecast has a safety flag for a small boat.", unknown: "Can't tell yet. Part of the forecast this far out is still missing, so there's no safety call.", none: "The forecast for this day isn't out yet."}[statusOn(day)] : D.best_today.text;
-    el.innerHTML = `<h2>${day ? longDay(dateOf(day)) : "Today"}</h2><p>${esc(text)}</p>`;
+    const text = day ? {stay: "Stay in. Every island with a forecast has a safety flag for a small boat.", unknown: "Can't tell yet. Part of the forecast this far out is still missing, so there's no safety call.", none: "The forecast for this day isn't out yet."}[statusOn(day)] : itsDay(D.best_today.text);
+    el.innerHTML = `<h2>${day || !isToday() ? longDay(dateOf(day)) : "Today"}</h2><p>${esc(text)}</p>`;
     return;
   }
   const i = D.islands.find(x => x.id === id), o = onDay(i);
   const flagged = D.islands.filter(x => onDay(x).safety === "stay_in").map(x => x.short_name);
-  el.innerHTML = `<div class="top"><div class="big ${bandClass(o.score)}">${o.score}<small>${o.band}</small></div><h2>Best ${day ? "on " + when : when}: ${esc(i.short_name)}</h2></div>
-    <p>${day ? esc(`${i.short_name} looks best: ${list(numbers(o)).replace(/(\d+ ft tide)/, "a $1")}.`) + (o.confidence === "rough" ? " It's a rough guess this far out." : "") : nb(esc(D.best_today.text))}</p>
+  el.innerHTML = `<div class="top"><div class="big ${bandClass(o.score)}">${o.score}<small>${o.band}</small></div><h2>Best ${when}: ${esc(i.short_name)}</h2></div>
+    <p>${day ? esc(`${i.short_name} looks best: ${list(numbers(o)).replace(/(\d+ ft tide)/, "a $1")}.`) + (o.confidence === "rough" ? " It's a rough guess this far out." : "") : nb(esc(itsDay(D.best_today.text)))}</p>
     ${flagged.length ? `<p class="safe stop"><strong>Stay in</strong> at ${esc(list(flagged))}.</p>` : ""}
     ${safetyBox(o, i)}<button class="go" type="button">See ${esc(i.short_name)}</button>`;
   el.querySelector(".go").onclick = () => openIsland(id);
@@ -219,10 +224,10 @@ function openIsland(id, quiet) {
     return `<div class="dayrow"><span>${wd(o.date)} ${+o.date.slice(8)}</span><b class="${c}">${txt}</b><span>${o.forecast_source ? nb(cap(esc(n.join(", ")))) : "Forecast isn't out yet"}${extra ? `<span class="small">${nb(esc(extra))}</span>` : ""}</span></div>`;
   }).join("");
   $("sheetin").innerHTML = `<div class="bar"><h2 id="sheetname" tabindex="-1">${esc(i.name)}</h2><button class="x" type="button" aria-label="Close">×</button></div>
-    <section>${t.safety === "no_flags" ? "" : safetyBox(t, i)}<div class="scorerow"><div class="big ${t.safety === "stay_in" ? "s-none" : bandClass(t.score)}">${t.score ?? "–"}<small>${t.band ?? "No score"}</small></div><p>${t.safety === "stay_in" ? "What today would score if it weren't a stay-in day." : "Today's score."}</p></div>${t.safety === "no_flags" ? safetyBox(t, i) : ""}${i.note ? `<p class="small">${esc(i.note)}</p>` : ""}</section>
+    <section>${t.safety === "no_flags" ? "" : safetyBox(t, i)}<div class="scorerow"><div class="big ${t.safety === "stay_in" ? "s-none" : bandClass(t.score)}">${t.score ?? "–"}<small>${t.band ?? "No score"}</small></div><p>${t.safety === "stay_in" ? itsDay("What today would score if it weren't a stay-in day.") : isToday() ? "Today's score." : `Score for ${longDay(D.report_date)}.`}</p></div>${t.safety === "no_flags" ? safetyBox(t, i) : ""}${i.note ? `<p class="small">${esc(i.note)}</p>` : ""}</section>
     <section><h3>What makes up the score</h3>${parts}${missing ? `<p class="small">Parts with no reading are left out, and the rest are scaled up to 100.</p>` : ""}</section>
     <section><h3>Readings</h3><dl class="reads">${reads.map(([a, b]) => `<div><dt>${a}</dt><dd>${nb(b)}</dd></div>`).join("")}</dl></section>
-    <section><h3>Tide today</h3>${tidePlot(t)}<p class="small">${t.tide.station ? `Predicted for ${esc(t.tide.station.name)}. The curve is drawn between NOAA's high and low tides.` : "No tide data loaded."}</p></section>
+    <section><h3>Tide ${isToday() ? "today" : "on " + wd(D.report_date)}</h3>${tidePlot(t)}<p class="small">${t.tide.station ? `Predicted for ${esc(t.tide.station.name)}. The curve is drawn between NOAA's high and low tides.` : "No tide data loaded."}</p></section>
     <section><h3>Next seven days</h3><div>${ahead}</div></section>
     <section><h2>Recent history</h2>${historyHtml(i)}</section>`;
   const sheet = $("sheet");
@@ -246,9 +251,12 @@ document.addEventListener("pointerover", e => {
 
 // ───────── start ─────────
 function drawRest() {
-  const gen = new Date(D.generated_at);
   $("when").textContent = `${longDay(D.report_date)}, as of ${clock(D.generated_at)}`;
-  if (Date.now() - gen > 30 * 36e5) { $("stale").hidden = false; $("stale").textContent = `This report is from ${longDay(D.report_date)}. A newer one hasn't come through, so don't plan around it.`; }
+  if (!isToday()) {
+    const early = +pacific({hour: "2-digit", hourCycle: "h23"}) < 6;
+    $("stale").hidden = false;
+    $("stale").textContent = early ? `This is the report from ${longDay(D.report_date)}. Today's is due before dawn.` : `Today's report hasn't come through. This one is from ${longDay(D.report_date)}, so don't plan today's trip around it.`;
+  }
   $("legend").innerHTML = D.scoring.bands.slice().reverse().map(b => `<span><i class="s-${b.label.toLowerCase()}"></i>${b.label}${b.min ? ` ${b.min}+` : ""}</span>`).join("") + `<span><i class="s-stop"></i>Stay in</span><span id="buoykey"><i class="ring"></i>Buoy, sea height now</span>`;
   const label = Object.fromEntries(D.islands[0].today.parts.map(p => [p.part, p.label])), wmax = Math.max(...Object.values(D.scoring.weights));
   $("weights").innerHTML = Object.entries(D.scoring.weights).map(([k, v]) => `<div class="wt"><span>${label[k]}</span><i style="width:${v / wmax * 100}%"></i><span class="num">${v}%</span></div>`).join("");

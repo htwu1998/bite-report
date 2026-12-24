@@ -34,7 +34,7 @@ flowchart LR
   H -- fail --> K[Yesterday's page stays up<br>and says how old it is]
 ```
 
-A [GitHub Action](.github/workflows/daily.yml) runs this at 4:07 every morning Pacific time and commits that day's readings, so the repo is its own history.
+A [GitHub Action](.github/workflows/daily.yml) runs this before dawn every morning, Pacific time, and commits that day's readings, so the repo is its own history. It has three start times because GitHub sometimes runs late or skips one. Until a new report lands, the page says which day it's showing.
 
 | Layer | What it does |
 |---|---|

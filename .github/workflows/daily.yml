@@ -2,9 +2,15 @@ name: Daily report
 
 on:
   schedule:
-    # Before dawn all year. The off-the-hour minute avoids GitHub's busiest times.
-    - cron: "7 4 * * *"
+    # GitHub can start scheduled runs hours late or skip them, so there are three
+    # tries before dawn. Each one replaces that day's report, so extras do no harm.
+    - cron: "37 1 * * *"
       timezone: "America/Los_Angeles"
+    - cron: "37 3 * * *"
+      timezone: "America/Los_Angeles"
+    # The same idea in plain UTC (3:07 AM in winter, 4:07 AM in summer), in case
+    # the time zone setting is ever the problem.
+    - cron: "7 11 * * *"
   workflow_dispatch:
   push:
     branches: [main]
