@@ -7,12 +7,12 @@ A daily fishing-conditions report for nine Southern California islands, with a s
 I came up through analytics engineering, and I fish. This is both: a small production-style pipeline underneath, and a page I'd check before a trip.
 
 <p>
-<img src="docs/img/chart.png" width="270" alt="A nautical chart of the islands, each marked with its score. Santa Rosa is marked stay in.">
+<img src="docs/img/chart.png" width="270" alt="A nautical chart of the islands, each marked with its score. San Nicolas is marked stay in.">
 <img src="docs/img/outlook.png" width="270" alt="A grid of scores for nine islands over the next seven days.">
-<img src="docs/img/island.png" width="270" alt="Santa Rosa Island's page, with the safety call first and the six parts of the score below.">
+<img src="docs/img/island.png" width="270" alt="San Nicolas Island's page, with the safety call first and the six parts of the score below.">
 </p>
 
-*Real readings from the afternoon of Dec 23, 2026.*
+*The first live run, on the afternoon of Dec 23, 2026.*
 
 ## How it works
 

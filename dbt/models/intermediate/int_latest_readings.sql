@@ -24,10 +24,24 @@ latest_by_station as (
     ) = 1
 ),
 
+-- Buoys sometimes send a wave height with no period. Use that buoy's last good
+-- period from inside the same time limit.
+latest_period as (
+    select r.run_date, o.station_id, arg_max(o.period_s, o.observed_at_utc) as period_s
+    from {{ ref('stg_runs') }} as r
+    inner join {{ ref('stg_buoy_readings') }} as o
+        on o.observed_at_utc <= r.as_of_utc
+        and o.observed_at_utc >= r.as_of_utc - interval '{{ max_age["swell"] }} hours'
+    where o.period_s is not null
+    group by r.run_date, o.station_id
+),
+
 for_islands as (
     select
         l.run_date, s.island_id, l.metric, l.station_id, st.name as station_name,
-        s.rank as station_rank, s.distance_nm, l.observed_at_utc, l.value, l.extra, l.dir_deg,
+        s.rank as station_rank, s.distance_nm, l.observed_at_utc, l.value,
+        case when l.metric = 'swell' then coalesce(l.extra, p.period_s) else l.extra end as extra,
+        l.dir_deg,
         date_diff('minute', l.observed_at_utc, l.as_of_utc) / 60.0 as age_hours,
         date_diff('minute', l.observed_at_utc, l.as_of_utc) / 60.0 <= case l.metric
             when 'swell' then {{ max_age['swell'] }}
@@ -40,6 +54,7 @@ for_islands as (
         -- the swell buoys are also the water temperature buoys
         and s.role = case l.metric when 'water' then 'swell' else l.metric end
     inner join {{ ref('stations') }} as st on st.station_id = l.station_id
+    left join latest_period as p on p.run_date = l.run_date and p.station_id = l.station_id
 )
 
 select *

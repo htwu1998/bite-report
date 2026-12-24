@@ -23,6 +23,15 @@ def no_first_choice_buoy(url):
     return fixture_feed.fetch(url)
 
 
+def height_without_period(url):
+    """San Miguel's buoy sends a newer height with no period, as it did on the first live run."""
+    text = fixture_feed.fetch(url)
+    if "46054" in url:
+        head, rest = text.split("\n2026", 1)
+        text = head + "\n2026 12 23 22 30 200  2.0  4.0   1.5    MM    MM  MM     MM    MM    MM    MM   MM   MM    MM\n2026" + rest
+    return text
+
+
 def nothing_loads(url):
     raise FetchError("HTTP 503")
 
@@ -66,6 +75,11 @@ def test_catalina_score_by_hand(one_day):
 def test_backup_buoy_stands_in(one_day):
     seas = one_day["today"]["clemente"]["seas"]
     assert seas["buoy"]["id"] == "46258" and seas["buoy_is_backup"] is True
+
+
+def test_last_good_period_fills_in_within_three_hours(tmp_path):
+    seas = run(tmp_path, "raw", [(AS_OF, height_without_period)])["today"]["sanmiguel"]["seas"]
+    assert seas["buoy_ft"] == 4.9 and seas["buoy_period_s"] == 12
 
 
 def test_eight_foot_seas_say_stay_in(one_day):
